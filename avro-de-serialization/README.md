@@ -1,17 +1,17 @@
 # spring-kafka-de-serialization-types
 ## `> avro-de-serialization`
 
-![avro-de-serialization](../documentation/avro-de-serialization.jpeg)
+![avro-de-serialization](../documentation/avro-de-serialization.png)
 
-This sample demonstrates a **producer** that pushes `News` messages to a topic in `Kafka` and a **consumer** that listens to those messages from `Kafka`:
+This sample demonstrates a **producer** that pushes `News` messages to a topic in `Kafka` and a **consumer** that listens for those messages from `Kafka`:
 - **Producer** serializes the message `key` using `StringSerializer` and the message `value` using `AvroSerializer`.
 - **Consumer** deserializes the message `key` using `StringDeserializer` and the message `value` using `AvroDeserializer`.
 - We needed to implement `AvroSerializer` and `AvroDeserializer` classes.
-- **Producer** creates the Kafka topics and **Consumer** doesn't.
+- **Producer** creates the Kafka topics and **Consumer** doesn't create them.
 
 ## Start Environment
 
-Before starting producer and consumer, the services present in `docker-compose.yml` file must be up and running as explained in [Start Environment](https://github.com/ivangfr/spring-kafka-de-serialization-types#start-environment) section of the main README.
+Before starting the producer and consumer, the services present in the `compose.yaml` file must be up and running as explained in the [Start Environment](https://github.com/ivangfr/spring-kafka-de-serialization-types#start-environment) section of the main README.
 
 ## Running applications using Maven
 
@@ -20,7 +20,7 @@ Before starting producer and consumer, the services present in `docker-compose.y
 - **avro-producer-service**
 
   - Open a terminal and navigate to the `spring-kafka-de-serialization-types` root folder.
-  - Run application:
+  - Run the application:
     ```bash
     ./mvnw clean spring-boot:run --projects avro-de-serialization/avro-producer-service
     ```
@@ -28,12 +28,12 @@ Before starting producer and consumer, the services present in `docker-compose.y
     > ```bash
     > ./mvnw generate-sources --projects avro-de-serialization/avro-producer-service
     > ```
-  - As soon as the producer is up and running, it will start pushing automatically and randomly `News` messages to `Kafka` topic `avro-de-serialization-news`. The default `interval` between messages is `3 seconds`.
+  - As soon as the producer is up and running, it will start pushing `News` messages automatically and randomly to `Kafka` topic `avro-de-serialization-news`. The default `interval` between messages is `3 seconds`.
 
 - **avro-consumer-service**
 
-  - Open another terminal and make sure you are in `spring-kafka-de-serialization-types` root folder.
-  - Run application:
+  - Open another terminal and make sure you are in the `spring-kafka-de-serialization-types` root folder.
+  - Run the application:
     ```bash
     ./mvnw clean spring-boot:run --projects avro-de-serialization/avro-consumer-service
     ```
@@ -41,13 +41,13 @@ Before starting producer and consumer, the services present in `docker-compose.y
     > ```bash
     > ./mvnw generate-sources --projects avro-de-serialization/avro-consumer-service
     > ```
-  - Once the consumer is up and running, it will start listening `News` messages from the `Kafka` topic `avro-de-serialization-news`.
+  - Once the consumer is up and running, it will start listening for `News` messages from the `Kafka` topic `avro-de-serialization-news`.
 
 ## Running applications as Docker containers
 
 - ### Build Docker images
 
-  In a terminal and, inside the `spring-kafka-de-serialization-types` root folder, run:
+  In a terminal, inside the `spring-kafka-de-serialization-types` root folder, run:
   ```bash
   ./build-docker-images.sh avro-de-serialization
   ```
@@ -88,11 +88,11 @@ Before starting producer and consumer, the services present in `docker-compose.y
 ## Shutdown
 
 - Go to the terminals where the applications are running and press `Ctrl+C`.
-- Stop the services present in `docker-compose.yml` as explained in [Shutdown](https://github.com/ivangfr/spring-kafka-de-serialization-types#shutdown) section of the main README.
+- Stop the services present in the `compose.yaml` file as explained in the [Shutdown](https://github.com/ivangfr/spring-kafka-de-serialization-types#shutdown) section of the main README.
 
 ## Cleanup
 
-To remove the Docker images created by this example, go to a terminal and, inside the `spring-kafka-de-serialization-types` root folder, run the following script:
+To remove the Docker images created by this example, go to a terminal, navigate to the `spring-kafka-de-serialization-types` root folder, and run the following script:
 ```bash
 ./remove-docker-images.sh avro-de-serialization
 ```

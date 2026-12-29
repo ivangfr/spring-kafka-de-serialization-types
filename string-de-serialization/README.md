@@ -1,16 +1,16 @@
 # spring-kafka-de-serialization-types
 ## `> string-de-serialization`
 
-![string-de-serialization](../documentation/string-de-serialization.jpeg)
+![string-de-serialization](../documentation/string-de-serialization.png)
 
-This sample demonstrates a **producer** that pushes `News` messages to a topic in `Kafka` and a **consumer** that listens to those messages from `Kafka`:
+This sample demonstrates a **producer** that pushes `News` messages to a topic in `Kafka` and a **consumer** that listens for those messages from `Kafka`:
 - **Producer** serializes the message `key` and `value` using `StringSerializer`.
 - **Consumer** deserializes the message `key` and `value` using `StringDeserializer`.
-- **Producer** creates the Kafka topics and **Consumer** doesn't.
+- **Producer** creates the Kafka topics and **Consumer** doesn't create them.
 
 ## Start Environment
 
-Before starting producer and consumer, the services present in `docker-compose.yml` file must be up and running as explained in [Start Environment](https://github.com/ivangfr/spring-kafka-de-serialization-types#start-environment) section of the main README.
+Before starting the producer and consumer, the services present in the `compose.yaml` file must be up and running as explained in the [Start Environment](https://github.com/ivangfr/spring-kafka-de-serialization-types#start-environment) section of the main README.
 
 ## Running applications using Maven
 
@@ -19,26 +19,26 @@ Before starting producer and consumer, the services present in `docker-compose.y
 - **string-producer-service**
 
   - Open a terminal and navigate to the `spring-kafka-de-serialization-types` root folder.
-  - Run application:
+  - Run the application:
     ```bash
     ./mvnw clean spring-boot:run --projects string-de-serialization/string-producer-service
     ```
-  - As soon as the producer is up and running, it will start pushing automatically and randomly `News` messages to `Kafka` topic `string-de-serialization-news`. The default `interval` between messages is `3 seconds`.
+  - As soon as the producer is up and running, it will start pushing `News` messages automatically and randomly to `Kafka` topic `string-de-serialization-news`. The default `interval` between messages is `3 seconds`.
 
 - **string-consumer-service**
 
-  - Open another terminal and make sure you are in `spring-kafka-de-serialization-types` root folder.
-  - Run application:
+  - Open another terminal and make sure you are in the `spring-kafka-de-serialization-types` root folder.
+  - Run the application:
     ```bash
     ./mvnw clean spring-boot:run --projects string-de-serialization/string-consumer-service
     ```
-  - Once the consumer is up and running, it will start listening `News` messages from the `Kafka` topic `string-de-serialization-news`.
+  - Once the consumer is up and running, it will start listening for `News` messages from the `Kafka` topic `string-de-serialization-news`.
 
 ## Running applications as Docker containers
 
 - ### Build Docker images
   
-  In a terminal and, inside the `spring-kafka-de-serialization-types` root folder, run:
+  In a terminal, inside the `spring-kafka-de-serialization-types` root folder, run:
   ```bash
   ./build-docker-images.sh string-de-serialization
   ```
@@ -79,11 +79,11 @@ Before starting producer and consumer, the services present in `docker-compose.y
 ## Shutdown
 
 - Go to the terminals where the applications are running and press `Ctrl+C`.
-- Stop the services present in `docker-compose.yml` as explained in [Shutdown](https://github.com/ivangfr/spring-kafka-de-serialization-types#shutdown) section of the main README.
+- Stop the services present in the `compose.yaml` file as explained in the [Shutdown](https://github.com/ivangfr/spring-kafka-de-serialization-types#shutdown) section of the main README.
 
 ## Cleanup
 
-To remove the Docker images created by this example, go to a terminal and, inside the `spring-kafka-de-serialization-types` root folder, run the following script:
+To remove the Docker images created by this example, go to a terminal, navigate to the `spring-kafka-de-serialization-types` root folder, and run the following script:
 ```bash
 ./remove-docker-images.sh string-de-serialization
 ```
