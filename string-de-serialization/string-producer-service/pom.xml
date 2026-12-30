@@ -10,7 +10,7 @@
     </parent>
     <artifactId>string-producer-service</artifactId>
     <name>string-producer-service</name>
-    <description>Demo project for Spring Boot</description>
+    <description/>
     <url/>
     <licenses>
         <license/>

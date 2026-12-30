@@ -11,7 +11,7 @@
     <artifactId>string-de-serialization</artifactId>
     <packaging>pom</packaging>
     <name>string-de-serialization</name>
-    <description>Demo project for Spring Boot</description>
+    <description/>
     <url/>
     <licenses>
         <license/>

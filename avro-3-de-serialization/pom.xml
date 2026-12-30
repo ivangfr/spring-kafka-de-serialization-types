@@ -11,7 +11,7 @@
     <artifactId>avro-3-de-serialization</artifactId>
     <packaging>pom</packaging>
     <name>avro-3-de-serialization</name>
-    <description>Demo project for Spring Boot</description>
+    <description/>
     <url/>
     <licenses>
         <license/>

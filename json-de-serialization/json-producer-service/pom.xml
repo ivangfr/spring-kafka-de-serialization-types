@@ -10,7 +10,7 @@
     </parent>
     <artifactId>json-producer-service</artifactId>
     <name>json-producer-service</name>
-    <description>Demo project for Spring Boot</description>
+    <description/>
     <url/>
     <licenses>
         <license/>

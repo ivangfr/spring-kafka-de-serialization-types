@@ -10,7 +10,7 @@
     </parent>
     <artifactId>avro-2-producer-service</artifactId>
     <name>avro-2-producer-service</name>
-    <description>Demo project for Spring Boot</description>
+    <description/>
     <url/>
     <licenses>
         <license/>
